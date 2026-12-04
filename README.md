@@ -121,6 +121,21 @@ Import the wrapper as `_` (required by Babel's extractor) in any module with use
 
 ---
 
+## Releasing
+
+Releases use calendar versions, like tc-os: the first release of a UTC day is
+tagged `vYYYY.M.D`, later ones that day `vYYYY.M.D.1`, `.2`, ... (no zero
+padding). The package version is the tag without the `v`, e.g. `2026.12.4` or
+`2026.12.4.1`. Merging to `main` does not release.
+
+```bash
+make release ARGS=--dry-run   # print the next tag
+make release                  # signed tag on origin/main, push, GitHub release
+```
+
+Publishing the GitHub release builds the package and uploads it to PyPI. The
+workflow rejects tags that are not `vYYYY.M.D[.N]`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
