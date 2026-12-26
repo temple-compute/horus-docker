@@ -16,14 +16,13 @@ dynamic = ["version"]
 docker = "horus_docker.executor.docker"
 
 # The container probe (horus_docker.probe) needs horus-resource-monitor's
-# probe classes to import. Without this extra, that entry point just fails
-# to load and is skipped (see AutoRegistry.init_registry) - the docker
-# executor still works, it just isn't probed for resource usage.
+# probe classes. Without it the docker executor still works, it just isn't
+# probed for resource usage.
 [project.optional-dependencies]
 resource-monitor = ["horus-resource-monitor"]
 
 [project.entry-points."horus.resource_probe"]
-container = "horus_docker.probe"
+container = "horus_docker.resource_probe"
 
 # ================
 
