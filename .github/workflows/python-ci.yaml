@@ -25,6 +25,10 @@ jobs:
       - name: Sync project dependencies
         run: uv sync --group dev
 
+      # The probe is tested against the real monitor, which is not published.
+      - name: Install the resource monitor
+        run: uv pip install "git+https://github.com/temple-compute/horus-resource-monitor"
+
       - name: Lint with Ruff and mypy
         run: uv run make lint
 
@@ -55,6 +59,10 @@ jobs:
 
       - name: Sync project dependencies
         run: uv sync --group dev
+
+      # The probe is tested against the real monitor, which is not published.
+      - name: Install the resource monitor
+        run: uv pip install "git+https://github.com/temple-compute/horus-resource-monitor"
 
       - name: Run tests with coverage
         run: uv run make test

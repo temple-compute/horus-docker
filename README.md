@@ -90,6 +90,9 @@ Each key in the task's `secrets` is passed as `-e NAME`. Docker reads the value 
 # Install dependencies (creates .venv automatically)
 uv sync
 
+# Needed by the probe tests and mypy (private repository)
+uv pip install "git+https://github.com/temple-compute/horus-resource-monitor"
+
 # Install pre-commit hooks
 uv run pre-commit install
 ```
