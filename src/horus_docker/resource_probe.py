@@ -5,8 +5,8 @@
 # MIT License
 #
 """
-Entry point for the container probe, which needs horus-resource-monitor. The
-plugin works without it, so its absence is not an error.
+Entry point for the container probe, which builds on the platform's resource
+monitor. The plugin works without it, so its absence is not an error.
 """
 
 from horus_runtime.logging import horus_logger
@@ -20,5 +20,5 @@ except ModuleNotFoundError as exc:
     if exc.name != "horus_resource_monitor":
         raise
     horus_logger.log.debug(
-        _("horus-resource-monitor is not installed; usage is not measured")
+        _("No resource monitor installed; usage is not measured")
     )
